@@ -11,6 +11,7 @@ set ideamarks
 set ideaput
 set matchit
 set mini-ai
+set signature
 set surround
 set textobj-entire
 set textobj-indent
