@@ -28,7 +28,8 @@
     "caveman@caveman": true,
     "diagram-design@diagram-design": true,
     "superpowers@anthropic-plugin-directory": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "ken@ken": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -47,6 +48,12 @@
       "source": {
         "source": "github",
         "repo": "cathrynlavery/diagram-design"
+      }
+    },
+    "ken": {
+      "source": {
+        "source": "github",
+        "repo": "rajnandan1/ken"
       }
     }
   },
