@@ -27,7 +27,8 @@
     "remember@claude-plugins-official": true,
     "caveman@caveman": true,
     "diagram-design@diagram-design": true,
-    "superpowers@anthropic-plugin-directory": true
+    "superpowers@anthropic-plugin-directory": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
