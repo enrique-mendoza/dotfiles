@@ -30,7 +30,7 @@ gui:
   nerdFontsVersion: "3" # nerd fonts version to use ("2" or "3"); empty means don't show nerd font icons
 git:
   diffRenderers:
-    - command: delta --{{colorScheme}} --paging=never
+    - command: delta --{{colorScheme}} --paging=never --navigate=false --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
 os:
   editPreset: 'nvim'
 confirmOnQuit: false
