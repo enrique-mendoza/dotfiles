@@ -30,8 +30,6 @@
     "superpowers@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
     "ken@ken": true,
-    "java-backend-skills@anthropic-plugin-directory": true,
-    "spring-standards@anthropic-plugin-directory": true,
     "spring-tools@spring-tools-marketplace": true
   },
   "extraKnownMarketplaces": {
