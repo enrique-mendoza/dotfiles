@@ -53,6 +53,7 @@
 [rebase]
   autoStash = true
 [rerere]
+  autoUpdate = true
   enabled = true
 [status]
   submoduleSummary = true
