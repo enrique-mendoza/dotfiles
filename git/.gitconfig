@@ -18,8 +18,12 @@
 [core]
   editor = nvim
   ignorecase = false
+  pager = delta
 [credential]
   helper = osxkeychain
+[delta]
+  features = catppuccin-mocha
+  navigate = true
 [diff]
   algorithm = histogram
   colorMoved = plain
@@ -38,8 +42,12 @@
   format = ssh
 [github]
   user = enrique-mendoza
+[include]
+  path = ~/.config/delta/themes/catppuccin.gitconfig
 [init]
   defaultBranch = main
+[interactive]
+  diffFilter = delta --color-only
 [merge]
   conflictStyle = diff3
   ff = false
