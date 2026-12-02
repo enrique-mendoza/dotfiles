@@ -1,5 +1,6 @@
+# yaml-language-server: $schema=https://json.schemastore.org/lazydocker.json
 gui:
-  border: rounded
+  border: rounded # one of 'rounded' | 'single' | 'double' | 'hidden'
   theme:
     activeBorderColor:
       - '#89dceb'
