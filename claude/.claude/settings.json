@@ -29,7 +29,10 @@
     "diagram-design@diagram-design": true,
     "superpowers@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "ken@ken": true
+    "ken@ken": true,
+    "java-backend-skills@anthropic-plugin-directory": true,
+    "spring-standards@anthropic-plugin-directory": true,
+    "spring-tools@spring-tools-marketplace": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -54,6 +57,12 @@
       "source": {
         "source": "github",
         "repo": "rajnandan1/ken"
+      }
+    },
+    "spring-tools-marketplace": {
+      "source": {
+        "source": "url",
+        "url": "https://cdn.spring.io/spring-tools/release/claude-plugins/marketplace.json"
       }
     }
   },
