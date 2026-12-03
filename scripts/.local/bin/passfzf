@@ -42,9 +42,6 @@ main() {
         clear
         selection=$(fd .gpg ~/.password-store/ -d 8 \
                       | fzf --query "${tmp}" \
-                            --ansi \
-                            --extended \
-                            --no-border \
                             --with-nth 5.. \
                             --delimiter "/" \
                             --no-multi \
@@ -53,7 +50,6 @@ main() {
 Ret: copy, C-s: show, C-e: edit, C-r: rename, C-d: duplicate, C-a: add,
 C-g: generate and copy new password, C-t: trash, C-o: copy OTP
 M-<: git pull, M->: git push, C-c/C-q/Esc: clear query or exit' \
-                            --margin='1,1' \
                             --bind="tab:down" \
                             --bind="btab:up" \
                             --bind="ctrl-s:execute(echo 'show' > /tmp/passfzfarg)+accept" \
