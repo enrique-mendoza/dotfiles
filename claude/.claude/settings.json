@@ -67,6 +67,6 @@
       }
     }
   },
-  "theme": "auto",
+  "theme": "custom:catppuccin-mocha-sky",
   "editorMode": "vim"
 }
