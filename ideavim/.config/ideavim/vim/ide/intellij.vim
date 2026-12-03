@@ -1,6 +1,6 @@
 " Only load these IntelliJ IDEA-specific mappings when running inside
 " IntelliJ IDEA itself (see is_ide_intellij_idea in options.vim).
-if is_ide_intellij_idea |
+if is_ide_intellij_idea
   " IntelliJ IDEA Keymaps (<leader>i)
   let g:WhichKeyDesc_intellij_idea = "<leader>i +intellij idea"
 
@@ -48,4 +48,4 @@ if is_ide_intellij_idea |
 
   let g:WhichKeyDesc_java_generate_setter = "<leader>js Generate Setters"
   nmap <leader>js <Action>(GenerateSetter)
-| endif
+endif
