@@ -29,11 +29,11 @@ vmap <leader>de <Action>(EvaluateExpression)
 let g:WhichKeyDesc_debug_step_into = "<leader>di Step Into"
 nmap <leader>di <Action>(StepInto)
 
-let g:WhichKeyDesc_debug_goto_next_error = "<leader>dj Down"
-nmap <leader>dj <Action>(GotoNextError)
+let g:WhichKeyDesc_debug_previous_occurence = "<leader>dj Down"
+nmap <leader>dj <Action>(PreviousOccurence)
 
-let g:WhichKeyDesc_debug_goto_previous_error = "<leader>dk Up"
-nmap <leader>dk <Action>(GotoPreviousError)
+let g:WhichKeyDesc_debug_next_occurence = "<leader>dk Up"
+nmap <leader>dk <Action>(NextOccurence)
 
 let g:WhichKeyDesc_debug_run = "<leader>dl Run Last"
 nmap <leader>dl <Action>(Debug)
