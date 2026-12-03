@@ -5,7 +5,7 @@ if is_ide_intellij_idea |
   let g:WhichKeyDesc_intellij_idea = "<leader>i +intellij idea"
 
   let g:WhichKeyDesc_intellij_idea_choose_run_configuration = "<leader>ic Run Configuration"
-  nmap <Leader>ic <Action>(ChooseRunConfiguration)
+  nmap <leader>ic <Action>(ChooseRunConfiguration)
 
   let g:WhichKeyDesc_intellij_idea_show_project_structure_settings = "<leader>ip Project Structure Settings"
   nmap <leader>ip <Action>(ShowProjectStructureSettings)
