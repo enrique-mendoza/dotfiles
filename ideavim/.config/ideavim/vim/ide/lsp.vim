@@ -1,4 +1,7 @@
 " LSP Keymaps (gd, gr, gI, etc.)
+let g:WhichKeyDesc_parameter_info_alt = "<C-k> Signature Help"
+imap <C-k> <C-o><Action>(ParameterInfo)
+
 let g:WhichKeyDesc_goto_type_declaration = "gD Goto Type Declaration"
 nmap gD <Action>(GotoTypeDeclaration)
 
@@ -16,6 +19,3 @@ nmap gr <Action>(ShowUsages)
 
 let g:WhichKeyDesc_quick_type_definition = "gy Goto Type Definition"
 nmap gy <Action>(QuickTypeDefinition)
-
-let g:WhichKeyDesc_parameter_info_alt = "<C-k> Signature Help"
-imap <C-k> <C-o><Action>(ParameterInfo)
