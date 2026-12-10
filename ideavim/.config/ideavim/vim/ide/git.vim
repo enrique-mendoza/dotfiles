@@ -7,9 +7,6 @@ nmap <leader>gB <Action>(Annotate)
 let g:WhichKeyDesc_git_compare_selected = "<leader>gD Git Diff (origin)"
 nmap <leader>gD <Action>(Compare.Selected)
 
-let g:WhichKeyDesc_git_show_log = "<leader>gL Git Log (cwd)"
-nmap <leader>gL <Action>(Vcs.Show.Log)
-
 let g:WhichKeyDesc_git_stash = "<leader>gS Git Stash"
 nmap <leader>gS <Action>(Git.Stash)
 
@@ -34,6 +31,9 @@ nmap <leader>ghp <Action>(VcsShowCurrentChangeMarker)
 
 let g:WhichKeyDesc_git_hunks_rollback_changed_lines = "<leader>ghr Reset Hunk"
 nmap <leader>ghr <Action>(Vcs.RollbackChangedLines)
+
+let g:WhichKeyDesc_git_show_log = "<leader>gl Git Log"
+nmap <leader>gl <Action>(Vcs.Show.Log)
 
 let g:WhichKeyDesc_git_unstash = "<leader>gu Git Unstash"
 nmap <leader>gu <Action>(Git.Unstash)
