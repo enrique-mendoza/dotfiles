@@ -43,7 +43,7 @@ nmap <leader>sna <Action>(ActivateNotificationsToolWindow)
 let g:WhichKeyDesc_search_notifications_reset_all_notifications = "<leader>snd Dismiss All"
 nmap <leader>snd <Action>(ClearAllNotifications)
 
-let g:WhichKeyDesc_search_goto_symbol = "<leader>ss Symbols"
+let g:WhichKeyDesc_search_goto_symbol = "<leader>ss LSP Symbols"
 nmap <leader>ss <Action>(GotoSymbol)
 
 let g:WhichKeyDesc_search_goto_test = "<leader>st Tests"
