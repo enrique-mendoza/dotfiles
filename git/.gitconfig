@@ -37,7 +37,7 @@
   required = true
   smudge = git-lfs smudge -- %f
 [ghq]
-  root = ~/.ghq
+  root = ~/dev/repos
 [gpg]
   format = ssh
 [github]
@@ -73,5 +73,5 @@
   email = luis.e.1998@hotmail.com
   name = Enrique Mendoza
   signingkey = ~/.ssh/id_ed25519.pub
-[includeIf "gitdir:~/code/work/infotec/"]
+[includeIf "gitdir:~/dev/repos/gitlab-gep.infotec.mx/"]
   path = ~/.gitconfig-infotec
