@@ -9,10 +9,10 @@ PANE_CACHE_FILE="$PANE_CACHE_DIR/panes.cache"
 # ------------------------
 # # file: ~/.config/tmux-sessionizer/tmux-sessionizer.conf
 # # If set this override the default TS_SEARCH_PATHS (~/ ~/personal ~/personal/dev/env/.config)
-TS_SEARCH_PATHS=(~/ ~/.config ~/code/personal/courses/udemy ~/code/work/infotec/projects)
+TS_SEARCH_PATHS=(~/ ~/.config ~/code/personal/courses/udemy)
 # # If set this add additional search paths to the default TS_SEARCH_PATHS
 # # The number prefix is the depth for the Path [OPTIONAL]
-TS_EXTRA_SEARCH_PATHS=(~/code/personal/courses/udemy:2 ~/code/work/infotec/projects:2 ~/.ghq:3)
+TS_EXTRA_SEARCH_PATHS=(~/code/personal/courses/udemy:2)
 # # if set this override the TS_MAX_DEPTH (1)
 # TS_MAX_DEPTH=2
 # This is not meant to override .tmux-sessionizer.  At first i thought this
@@ -244,6 +244,9 @@ find_dirs() {
 
     [[ -d "$path" ]] && find "$path" -mindepth 1 -maxdepth "${depth:-${TS_MAX_DEPTH:-1}}" -path '*/.git' -prune -o -type d -print
   done
+
+  # ghq repos: exact repo paths at any depth (GitLab subgroups vary)
+  command -v ghq &>/dev/null && ghq list -p
 }
 
 handle_session_cmd() {
