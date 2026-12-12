@@ -141,6 +141,26 @@ os:
 # If true, don't display introductory popups upon opening Lazygit.
 disableStartupPopups: true
 
+# User-configured commands that can be invoked from within Lazygit
+# See https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_Command_Keybindings.md
+customCommands:
+  - key: "<c-a>"
+    command: >-
+      git commit -e -m "$(git diff --staged |
+      claude -p --setting-sources '' --tools '' --model haiku
+      'Write a git commit message for this diff.
+      Conventional Commits: <type>(<scope>): <description>.
+      Types: feat fix refactor perf test docs style build ci chore revert.
+      Scope: top-level directory.
+      Description: imperative, lowercase, no period, max 50 chars.
+      Add a body only if the description does not explain why:
+      blank line, then lines wrapped at 72.
+      No attribution lines. Output only the message, no code fences.')"
+    description: "commit with Claude Code"
+    context: "files"
+    loadingText: "committing with Claude Code"
+    output: terminal
+
 # What to do when opening Lazygit outside of a git repo.
 # - 'prompt': (default) ask whether to initialize a new repo or open in the most
 # recent repo
