@@ -12,6 +12,10 @@
 
 ## Git Commits
 
+### Approval
+
+- Commit or push only when I explicitly tell you to. Never offer or ask to commit or push.
+
 ### Structure
 
 - Format: Conventional Commits, `<type>(<scope>): <description>`.
