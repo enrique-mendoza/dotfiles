@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stow dotfiles and set up zsh, mise tools, SDKMAN and Java on a fresh Mac.
 # Run after `brew bundle`. Works from any folder.
-# To skip a step, comment out its line in main.
+# To skip a step, comment out its `step` line in main.
 set -euo pipefail
 
 # ----------------------------------------------------
@@ -190,4 +190,4 @@ main() {
   printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to use zsh.\n'
 }
 
-main "$@"
+main
