@@ -1,0 +1,194 @@
+#!/usr/bin/env bash
+# Set up zsh, mise tools, SDKMAN and Java on a fresh Mac.
+# Run after `brew bundle` and `stow zsh mise`.
+# To skip a step, comment out its line in STEPS.
+set -euo pipefail
+
+# ----------------------------------------------------
+# Config
+# ----------------------------------------------------
+# Oh My Zsh sets this only inside zsh; the plugin and theme steps need it.
+ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
+
+# Only plugins that don't ship with Oh My Zsh (mise and vi-mode do).
+# Each repo is cloned into $ZSH_CUSTOM/plugins/<repo name>.
+PLUGINS=(
+  https://github.com/Aloxaf/fzf-tab
+  https://github.com/zsh-users/zsh-autosuggestions
+  https://github.com/zsh-users/zsh-history-substring-search
+  https://github.com/zsh-users/zsh-syntax-highlighting
+)
+
+JAVA_VERSIONS=(8 11 17 21)
+JAVA_DEFAULT=21
+
+die() {
+  echo "$*" >&2
+  exit 1
+}
+
+# For work a step finds already done.
+skip() {
+  printf '\033[2m    skip: %s\033[0m\n' "$*"
+}
+
+# ----------------------------------------------------
+# Steps
+# ----------------------------------------------------
+# Check up front, so a missing prerequisite fails before any change.
+preflight() {
+  [[ "$(uname)" == Darwin ]] || die "This script runs only on macOS."
+  # SDKMAN's scripts need bash 4+; macOS's /bin/bash is 3.2.
+  ((BASH_VERSINFO[0] >= 4)) || die "Needs bash 4+, found $BASH_VERSION. Run 'brew bundle' and make sure Homebrew's bash is in PATH."
+  # The Oh My Zsh installer must not replace our .zshrc.
+  [[ -L "$HOME/.zshrc" ]] || die "$HOME/.zshrc is not a symlink. Run 'stow zsh' first."
+}
+
+set_default_shell() {
+  # $SHELL keeps the old value until the next login, so read the real one.
+  local current
+  current="$(dscl . -read "/Users/$(id -un)" UserShell | awk '{print $2}')"
+  # /bin/zsh is in /etc/shells; Homebrew's zsh is not. Takes effect on the next login.
+  if [[ "$current" == /bin/zsh ]]; then
+    skip "login shell is already /bin/zsh"
+  else
+    chsh -s /bin/zsh
+  fi
+}
+
+install_oh_my_zsh() {
+  # Check a file, not the folder, to catch a half-finished install:
+  # the installer refuses to run when the folder already exists.
+  if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
+    skip "Oh My Zsh already installed"
+  else
+    [[ -d "$HOME/.oh-my-zsh" ]] && die "$HOME/.oh-my-zsh is incomplete. Remove it and rerun."
+    # Download first: set -e ignores a failed $(curl) passed as an argument.
+    local installer
+    installer="$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    sh -c "$installer" "" --unattended --keep-zshrc
+  fi
+}
+
+install_plugins() {
+  local url name
+  for url in "${PLUGINS[@]}"; do
+    name="$(basename "$url")"
+    if [[ -d "$ZSH_CUSTOM/plugins/$name" ]]; then
+      skip "$name already installed"
+    else
+      git clone "$url" "$ZSH_CUSTOM/plugins/$name"
+    fi
+  done
+}
+
+install_theme() {
+  # https://github.com/reobin/typewritten#oh-my-zsh
+  local dir="$ZSH_CUSTOM/themes/typewritten"
+  if [[ -d "$dir" ]]; then
+    skip "typewritten already cloned"
+  else
+    git clone https://github.com/reobin/typewritten.git "$dir"
+  fi
+  # Outside the if, so a rerun repairs a half-finished install.
+  ln -sf "$dir/typewritten.zsh-theme" "$ZSH_CUSTOM/themes/typewritten.zsh-theme"
+  ln -sf "$dir/async.zsh" "$ZSH_CUSTOM/themes/async"
+}
+
+install_mise_tools() {
+  # Checked here, not in preflight, so skipping this step skips the checks too.
+  command -v mise >/dev/null || die "mise not found. Run 'brew bundle' first."
+  [[ -e "$HOME/.config/mise/config.toml" ]] || die "mise config not found. Run 'stow mise' first."
+  # Installs every tool in ~/.config/mise/config.toml.
+  mise install
+}
+
+install_sdkman() {
+  # rcupdate=false: .zshrc already loads SDKMAN, so the installer
+  # must not append to it (it is a symlink into dotfiles).
+  # Check a file, not the folder, to catch a half-finished install:
+  # the installer exits without changes when the folder already exists.
+  if [[ -f "$HOME/.sdkman/bin/sdkman-init.sh" ]]; then
+    skip "SDKMAN already installed"
+  else
+    [[ -d "$HOME/.sdkman" ]] && die "$HOME/.sdkman is incomplete. Remove it and rerun."
+    # Download first, so a cut-off download never runs half a script.
+    local installer
+    installer="$(curl -fsSL "https://get.sdkman.io?rcupdate=false")"
+    bash -c "$installer"
+  fi
+}
+
+install_java() {
+  # Check before any download, not after up to 4 JDKs.
+  [[ " ${JAVA_VERSIONS[*]} " == *" $JAVA_DEFAULT "* ]] || die "JAVA_DEFAULT=$JAVA_DEFAULT is not in JAVA_VERSIONS."
+  # SDKMAN's scripts use unset variables and fail under set -eu,
+  # and pipefail could fail a call on an internal pipe,
+  # so check each sdk call by hand instead.
+  set +euo pipefail
+  source "$HOME/.sdkman/bin/sdkman-init.sh" || die "Failed to load SDKMAN."
+
+  local dir="$HOME/.sdkman/candidates/java" list="" v id installed
+  for v in "${JAVA_VERSIONS[@]}"; do
+    # Skip a major version when any Corretto of it is installed:
+    # this is a one-time setup, not an updater.
+    installed=("$dir/$v".*-amzn)
+    if [[ -d "${installed[0]}" ]]; then
+      skip "Java $v already installed (${installed[0]##*/})"
+      continue
+    fi
+    # Fetch the list once, and only when something needs installing.
+    # PAGER=cat: SDKMAN pipes the list through $PAGER, which may wait for a terminal.
+    if [[ -z "$list" ]]; then
+      list="$(PAGER=cat sdk list java)" || die "'sdk list java' failed."
+    fi
+    # The list puts the newest first; the identifier is the last column,
+    # e.g. 21.0.13.1.2-amzn.
+    id="$(awk -F'|' -v v="$v" '{gsub(/ /,"",$NF)} $NF ~ "^"v"\\..*-amzn$" {print $NF; exit}' <<<"$list")"
+    # An empty id would make SDKMAN install its default vendor instead.
+    [[ -n "$id" ]] || die "No Corretto $v found in 'sdk list java'."
+    # Answer "n" to "set as default?". With sdkman_auto_answer=true
+    # SDKMAN skips the prompt and switches the default anyway;
+    # 'sdk default' below sets it back either way.
+    sdk install java "$id" <<<n || die "Failed to install java $id."
+  done
+  # Leave the default alone when it is already a Corretto $JAVA_DEFAULT;
+  # otherwise use the newest installed one.
+  local current
+  current="$(readlink "$dir/current")"
+  if [[ "${current##*/}" != "$JAVA_DEFAULT".*-amzn ]]; then
+    # sort -V: a glob sorts as text, putting 21.0.9 after 21.0.13.
+    id="$(printf '%s\n' "$dir/$JAVA_DEFAULT".*-amzn | sort -V | tail -1)"
+    id="${id##*/}"
+    sdk default java "$id" || die "Failed to set java $id as default."
+  else
+    skip "default Java is already ${current##*/}"
+  fi
+  set -euo pipefail
+}
+
+# One "function:label" per step, run in order.
+STEPS=(
+  "preflight:Checking prerequisites"
+  "install_oh_my_zsh:Installing Oh My Zsh"
+  "install_plugins:Installing zsh plugins"
+  "install_theme:Installing typewritten theme"
+  "install_mise_tools:Installing mise tools"
+  "install_sdkman:Installing SDKMAN"
+  "install_java:Installing Java (Corretto)"
+  # Last, so a failed step never leaves the login shell changed.
+  # chsh asks for your password.
+  "set_default_shell:Setting zsh as login shell"
+)
+
+main() {
+  local i=0 step
+  for step in "${STEPS[@]}"; do
+    i=$((i + 1))
+    printf '\n\033[1;34m==> [%d/%d] %s\033[0m\n' "$i" "${#STEPS[@]}" "${step#*:}"
+    "${step%%:*}"
+  done
+  printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to use zsh.\n'
+}
+
+main "$@"
