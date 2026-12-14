@@ -23,20 +23,35 @@
    git -C ~/dotfiles remote set-url origin git@github.com:enrique-mendoza/dotfiles.git
    ```
 
-3. Install packages, then run the bootstrap script. It stows the dotfiles
-   and sets up zsh, mise tools, SDKMAN and Java.
+3. Install packages:
 
    ```bash
    cd ~/dotfiles
    brew bundle
-   ./bootstrap-macos.sh
    ```
 
-   The script does not stow `claude`, `gnupg` and `scripts`. Apps write to
-   their folders, so stow them by hand with `--no-folding`. Create
-   `~/.gnupg` first, or stow creates it without the 700 mode gpg needs:
+4. Apps write to the `claude`, `gnupg` and `scripts` folders, so stow them
+   first with `--no-folding`. Create `~/.gnupg` first, or stow creates it
+   without the 700 mode gpg needs:
 
    ```bash
    mkdir -m 700 ~/.gnupg
    stow -t "$HOME" --no-folding claude gnupg scripts
+   ```
+
+5. Run the bootstrap script. It stows the other dotfiles and sets up zsh,
+   mise tools, SDKMAN and Java:
+
+   ```bash
+   ./bootstrap-macos.sh
+   ```
+
+   Or run `stow` to symlink everything or just select what you want:
+
+   ```bash
+   stow */ # Everything (the '/' ignores the README)
+   ```
+
+   ```bash
+   stow zsh # Just zsh config
    ```
