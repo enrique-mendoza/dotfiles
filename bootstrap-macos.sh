@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stow dotfiles and set up zsh, mise tools, SDKMAN and Java on a fresh Mac.
 # Run after `brew bundle`. Works from any folder.
-# To skip a step, comment out its line in STEPS.
+# To skip a step, comment out its line in main.
 set -euo pipefail
 
 # ----------------------------------------------------
@@ -74,27 +74,27 @@ install_oh_my_zsh() {
   fi
 }
 
+# Usage: clone <url> <dir>. Skips a dir that already exists.
+clone() {
+  if [[ -d "$2" ]]; then
+    skip "${2##*/} already cloned"
+  else
+    git clone "$1" "$2"
+  fi
+}
+
 install_plugins() {
-  local url name
+  local url
   for url in "${PLUGINS[@]}"; do
-    name="$(basename "$url")"
-    if [[ -d "$ZSH_CUSTOM/plugins/$name" ]]; then
-      skip "$name already installed"
-    else
-      git clone "$url" "$ZSH_CUSTOM/plugins/$name"
-    fi
+    clone "$url" "$ZSH_CUSTOM/plugins/$(basename "$url")"
   done
 }
 
 install_theme() {
   # https://github.com/reobin/typewritten#oh-my-zsh
   local dir="$ZSH_CUSTOM/themes/typewritten"
-  if [[ -d "$dir" ]]; then
-    skip "typewritten already cloned"
-  else
-    git clone https://github.com/reobin/typewritten.git "$dir"
-  fi
-  # Outside the if, so a rerun repairs a half-finished install.
+  clone https://github.com/reobin/typewritten.git "$dir"
+  # Always relink, so a rerun repairs a half-finished install.
   ln -sf "$dir/typewritten.zsh-theme" "$ZSH_CUSTOM/themes/typewritten.zsh-theme"
   ln -sf "$dir/async.zsh" "$ZSH_CUSTOM/themes/async"
 }
@@ -171,28 +171,22 @@ install_java() {
   set -euo pipefail
 }
 
-# One "function:label" per step, run in order.
-STEPS=(
-  "preflight:Checking prerequisites"
-  "stow_packages:Linking dotfiles"
-  "install_oh_my_zsh:Installing Oh My Zsh"
-  "install_plugins:Installing zsh plugins"
-  "install_theme:Installing typewritten theme"
-  "install_mise_tools:Installing mise tools"
-  "install_sdkman:Installing SDKMAN"
-  "install_java:Installing Java (Corretto)"
-)
+step() {
+  printf '\n\033[1;34m==> %s\033[0m\n' "$*"
+}
 
 main() {
   # Every step runs from $DOTFILES: stow reads .stowrc (which ignores
   # .remember folders) from the current folder. Your shell's folder is unchanged.
   cd "$DOTFILES"
-  local i=0 step
-  for step in "${STEPS[@]}"; do
-    i=$((i + 1))
-    printf '\n\033[1;34m==> [%d/%d] %s\033[0m\n' "$i" "${#STEPS[@]}" "${step#*:}"
-    "${step%%:*}"
-  done
+  step "Checking prerequisites"; preflight
+  step "Linking dotfiles"; stow_packages
+  step "Installing Oh My Zsh"; install_oh_my_zsh
+  step "Installing zsh plugins"; install_plugins
+  step "Installing typewritten theme"; install_theme
+  step "Installing mise tools"; install_mise_tools
+  step "Installing SDKMAN"; install_sdkman
+  step "Installing Java (Corretto)"; install_java
   printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to use zsh.\n'
 }
 
