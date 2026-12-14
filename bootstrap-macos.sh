@@ -30,14 +30,21 @@ STOW_PACKAGES=(
 JAVA_VERSIONS=(8 11 17 21)
 JAVA_DEFAULT=21
 
+# Catppuccin Mocha, as 24-bit colors: https://catppuccin.com/palette
+SKY='\033[1;38;2;137;220;235m'      # #89dceb, bold
+RED='\033[1;38;2;243;139;168m'      # #f38ba8, bold
+GREEN='\033[1;38;2;166;227;161m'    # #a6e3a1, bold
+OVERLAY1='\033[38;2;127;132;156m'   # #7f849c
+RESET='\033[0m'
+
 die() {
-  printf '\033[1;31merror:\033[0m %s\n' "$*" >&2
+  printf "${RED}error:${RESET} %s\n" "$*" >&2
   exit 1
 }
 
 # For work a step finds already done.
 skip() {
-  printf '\033[2m    skip: %s\033[0m\n' "$*"
+  printf "${OVERLAY1}    skip: %s${RESET}\n" "$*"
 }
 
 # ----------------------------------------------------
@@ -172,11 +179,11 @@ install_java() {
 }
 
 step() {
-  printf '\n\033[1;34m==> %s\033[0m\n' "$*"
+  printf "\n${SKY}==> %s${RESET}\n" "$*"
 }
 
 banner() {
-  printf '\n\033[1;34m'
+  printf "\n${SKY}"
   cat <<'EOF'
 ██████╗  ██████╗ ████████╗███████╗██╗██╗     ███████╗███████╗
 ██╔══██╗██╔═══██╗╚══██╔══╝██╔════╝██║██║     ██╔════╝██╔════╝
@@ -185,7 +192,7 @@ banner() {
 ██████╔╝╚██████╔╝   ██║   ██║     ██║███████╗███████╗███████║
 ╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚═╝╚══════╝╚══════╝╚══════╝
 EOF
-  printf '\033[0m'
+  printf "${RESET}"
 }
 
 main() {
@@ -201,7 +208,7 @@ main() {
   step "Installing mise tools"; install_mise_tools
   step "Installing SDKMAN"; install_sdkman
   step "Installing Java (Corretto)"; install_java
-  printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to load the new config.\n'
+  printf "\n${GREEN}==> Done.${RESET} Open a new terminal to load the new config.\n"
 }
 
 main
