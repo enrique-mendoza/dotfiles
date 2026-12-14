@@ -31,7 +31,7 @@ JAVA_VERSIONS=(8 11 17 21)
 JAVA_DEFAULT=21
 
 die() {
-  echo "$*" >&2
+  printf '\033[1;31merror:\033[0m %s\n' "$*" >&2
   exit 1
 }
 
@@ -187,7 +187,7 @@ main() {
   step "Installing mise tools"; install_mise_tools
   step "Installing SDKMAN"; install_sdkman
   step "Installing Java (Corretto)"; install_java
-  printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to use zsh.\n'
+  printf '\n\033[1;32m==> Done.\033[0m Open a new terminal to load the new config.\n'
 }
 
 main
