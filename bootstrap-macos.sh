@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Set up zsh, mise tools, SDKMAN and Java on a fresh Mac.
-# Run after `brew bundle` and `stow zsh mise`.
+# Stow dotfiles and set up zsh, mise tools, SDKMAN and Java on a fresh Mac.
+# Run after `brew bundle`. Works from any folder.
 # To skip a step, comment out its line in STEPS.
 set -euo pipefail
 
@@ -17,6 +17,14 @@ PLUGINS=(
   https://github.com/zsh-users/zsh-autosuggestions
   https://github.com/zsh-users/zsh-history-substring-search
   https://github.com/zsh-users/zsh-syntax-highlighting
+)
+
+# The folder this script is in, so a clone anywhere stows its own files.
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Packages in $DOTFILES to link into $HOME.
+STOW_PACKAGES=(
+  aerospace bat btop delta eza fastfetch git ideavim kitty lazydocker
+  lazygit mise nb tmux tuicr yazi zsh
 )
 
 JAVA_VERSIONS=(8 11 17 21)
@@ -39,21 +47,15 @@ skip() {
 preflight() {
   [[ "$(uname)" == Darwin ]] || die "This script runs only on macOS."
   # SDKMAN's scripts need bash 4+; macOS's /bin/bash is 3.2.
-  ((BASH_VERSINFO[0] >= 4)) || die "Needs bash 4+, found $BASH_VERSION. Run 'brew bundle' and make sure Homebrew's bash is in PATH."
-  # The Oh My Zsh installer must not replace our .zshrc.
-  [[ -L "$HOME/.zshrc" ]] || die "$HOME/.zshrc is not a symlink. Run 'stow zsh' first."
+  # Intel Homebrew is in /usr/local/bin, already in PATH; Apple Silicon's is not.
+  ((BASH_VERSINFO[0] >= 4)) || die "Needs bash 4+, found $BASH_VERSION. Run 'brew bundle' in $DOTFILES. On Apple Silicon, also run 'eval \"\$(/opt/homebrew/bin/brew shellenv)\"'. Then rerun."
+  command -v stow >/dev/null || die "stow not found. Run 'brew bundle' in $DOTFILES first."
 }
 
-set_default_shell() {
-  # $SHELL keeps the old value until the next login, so read the real one.
-  local current
-  current="$(dscl . -read "/Users/$(id -un)" UserShell | awk '{print $2}')"
-  # /bin/zsh is in /etc/shells; Homebrew's zsh is not. Takes effect on the next login.
-  if [[ "$current" == /bin/zsh ]]; then
-    skip "login shell is already /bin/zsh"
-  else
-    chsh -s /bin/zsh
-  fi
+stow_packages() {
+  # Already-linked files are left alone; a real file in the way stops stow.
+  # -t: stow links into the parent of $DOTFILES by default, not $HOME.
+  stow -t "$HOME" "${STOW_PACKAGES[@]}"
 }
 
 install_oh_my_zsh() {
@@ -62,6 +64,8 @@ install_oh_my_zsh() {
   if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
     skip "Oh My Zsh already installed"
   else
+    # The installer must not replace our .zshrc.
+    [[ -L "$HOME/.zshrc" ]] || die "$HOME/.zshrc is not a symlink. Check the stow step."
     [[ -d "$HOME/.oh-my-zsh" ]] && die "$HOME/.oh-my-zsh is incomplete. Remove it and rerun."
     # Download first: set -e ignores a failed $(curl) passed as an argument.
     local installer
@@ -97,8 +101,8 @@ install_theme() {
 
 install_mise_tools() {
   # Checked here, not in preflight, so skipping this step skips the checks too.
-  command -v mise >/dev/null || die "mise not found. Run 'brew bundle' first."
-  [[ -e "$HOME/.config/mise/config.toml" ]] || die "mise config not found. Run 'stow mise' first."
+  command -v mise >/dev/null || die "mise not found. Run 'brew bundle' in $DOTFILES first."
+  [[ -e "$HOME/.config/mise/config.toml" ]] || die "mise config not found. Check the stow step."
   # Installs every tool in ~/.config/mise/config.toml.
   mise install
 }
@@ -170,18 +174,19 @@ install_java() {
 # One "function:label" per step, run in order.
 STEPS=(
   "preflight:Checking prerequisites"
+  "stow_packages:Linking dotfiles"
   "install_oh_my_zsh:Installing Oh My Zsh"
   "install_plugins:Installing zsh plugins"
   "install_theme:Installing typewritten theme"
   "install_mise_tools:Installing mise tools"
   "install_sdkman:Installing SDKMAN"
   "install_java:Installing Java (Corretto)"
-  # Last, so a failed step never leaves the login shell changed.
-  # chsh asks for your password.
-  "set_default_shell:Setting zsh as login shell"
 )
 
 main() {
+  # Every step runs from $DOTFILES: stow reads .stowrc (which ignores
+  # .remember folders) from the current folder. Your shell's folder is unchanged.
+  cd "$DOTFILES"
   local i=0 step
   for step in "${STEPS[@]}"; do
     i=$((i + 1))
