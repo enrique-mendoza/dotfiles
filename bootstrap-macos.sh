@@ -175,7 +175,21 @@ step() {
   printf '\n\033[1;34m==> %s\033[0m\n' "$*"
 }
 
+banner() {
+  printf '\n\033[1;34m'
+  cat <<'EOF'
+██████╗  ██████╗ ████████╗███████╗██╗██╗     ███████╗███████╗
+██╔══██╗██╔═══██╗╚══██╔══╝██╔════╝██║██║     ██╔════╝██╔════╝
+██║  ██║██║   ██║   ██║   █████╗  ██║██║     █████╗  ███████╗
+██║  ██║██║   ██║   ██║   ██╔══╝  ██║██║     ██╔══╝  ╚════██║
+██████╔╝╚██████╔╝   ██║   ██║     ██║███████╗███████╗███████║
+╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚═╝╚══════╝╚══════╝╚══════╝
+EOF
+  printf '\033[0m'
+}
+
 main() {
+  banner
   # Every step runs from $DOTFILES: stow reads .stowrc (which ignores
   # .remember folders) from the current folder. Your shell's folder is unchanged.
   cd "$DOTFILES"
