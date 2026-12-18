@@ -7,6 +7,10 @@ nmap <leader>s" :registers<CR>
 let g:WhichKeyDesc_search_goto_action = "<leader>sC Commands"
 nmap <leader>sC <Action>(GotoAction)
 
+let g:WhichKeyDesc_search_ggrep_java = "<leader>sG Grep Java (git)"
+let s:tail = "' -- '*.java'\""
+execute "nmap <leader>sG :execute \"Ggrep! -i '" . s:tail . " <Bar> copen" . repeat('<Left>', len(s:tail . ' | copen'))
+
 let g:WhichKeyDesc_search_highlight_usages_in_file = "<leader>sH Highlights"
 nmap <leader>sH <Action>(HighlightUsagesInFile)
 
@@ -52,6 +56,6 @@ nmap <leader>st <Action>(GotoTest)
 let g:WhichKeyDesc_search_local_history_show_history = "<leader>su Undotree"
 nmap <leader>su <Action>(LocalHistory.ShowHistory)
 
-let g:WhichKeyDesc_search_ggrep_word = "<leader>sw Visual selection or word (git)"
-nmap <leader>sw "zyiw:Ggrep! -i '<C-r>z'<CR>:copen<CR>
-xmap <leader>sw "zy:Ggrep! -i '<C-r>z'<CR>:copen<CR>
+let g:WhichKeyDesc_search_ggrep_word = "<leader>sw Grep Java selection or word (git)"
+execute "nmap <leader>sw \"zyiw:execute \"Ggrep! -i '<C-r>z" . s:tail . " <Bar> copen" . repeat('<Left>', len(s:tail . ' | copen'))
+execute "xmap <leader>sw \"zy:execute \"Ggrep! -i '<C-r>z" . s:tail . " <Bar> copen" . repeat('<Left>', len(s:tail . ' | copen'))
