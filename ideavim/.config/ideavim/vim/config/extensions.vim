@@ -9,7 +9,7 @@ set highlightedyank
 set ideajoin
 set ideamarks
 set ideaput
-set matchit
+set matchup
 set mini-ai
 set signature
 set surround
