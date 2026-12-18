@@ -13,6 +13,7 @@ set formatoptions=jcroqlnt
 set hlsearch
 set ideaeditor+=main
 set ideascrollcursor
+set ideashiftclick
 set ignorecase
 set inccommand=nosplit
 set incsearch
