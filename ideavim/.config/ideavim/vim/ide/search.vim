@@ -51,3 +51,7 @@ nmap <leader>st <Action>(GotoTest)
 
 let g:WhichKeyDesc_search_local_history_show_history = "<leader>su Undotree"
 nmap <leader>su <Action>(LocalHistory.ShowHistory)
+
+let g:WhichKeyDesc_search_ggrep_word = "<leader>sw Visual selection or word (git)"
+nmap <leader>sw "zyiw:Ggrep! -i '<C-r>z'<CR>:copen<CR>
+xmap <leader>sw "zy:Ggrep! -i '<C-r>z'<CR>:copen<CR>
