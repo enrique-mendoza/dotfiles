@@ -29,6 +29,7 @@ source ~/.config/ideavim/vim/ide/ai.vim
 source ~/.config/ideavim/vim/ide/tabs.vim
 source ~/.config/ideavim/vim/ide/code.vim
 source ~/.config/ideavim/vim/ide/buffer.vim
+source ~/.config/ideavim/vim/ide/datagrip.vim
 source ~/.config/ideavim/vim/ide/debug.vim
 source ~/.config/ideavim/vim/ide/file.vim
 source ~/.config/ideavim/vim/ide/git.vim
