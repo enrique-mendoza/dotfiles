@@ -66,5 +66,7 @@
     }
   },
   "theme": "custom:catppuccin-mocha-sky",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "agentPushNotifEnabled": true,
+  "inputNeededNotifEnabled": true
 }
