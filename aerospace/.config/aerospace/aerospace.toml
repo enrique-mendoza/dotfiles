@@ -207,7 +207,7 @@ gaps.outer.right =      8
     run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
-    if.app-id = 'org.jkiss.dbeaver.core.product'
+    if.app-id = 'com.jetbrains.datagrip'
     run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
