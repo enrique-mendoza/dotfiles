@@ -7,7 +7,10 @@ if is_ide_datagrip
   let g:WhichKeyDesc_datagrip_database_view_properties_action = "<leader>dc Data Source Properties"
   nmap <leader>dc <Action>(DatabaseView.PropertiesAction)
 
-  let g:WhichKeyDesc_datagrip_show_settings = "<leader>ds Settings"
+  let g:WhichKeyDesc_datagrip_database_view_refresh = "<leader>dr Refresh"
+  nmap <leader>dr <Action>(DatabaseView.Refresh)
+
+  let g:WhichKeyDesc_datagrip_show_settings= "<leader>ds Settings"
   nmap <leader>ds <Action>(ShowSettings)
 
   " JDBC Keymaps (<leader>j)
