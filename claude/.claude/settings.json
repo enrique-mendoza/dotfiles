@@ -31,7 +31,8 @@
     "superpowers@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
     "ken@ken": true,
-    "spring-tools@spring-tools-marketplace": true
+    "spring-tools@spring-tools-marketplace": true,
+    "lua-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -67,6 +68,6 @@
   },
   "theme": "custom:catppuccin-mocha-sky",
   "editorMode": "vim",
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
