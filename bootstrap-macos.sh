@@ -24,7 +24,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Packages in $DOTFILES to link into $HOME.
 STOW_PACKAGES=(
   aerospace bat btop delta eza fastfetch git ideavim kitty lazydocker
-  lazygit mise nb tmux tuicr yazi zsh
+  lazygit mise nb resterm tmux tuicr yazi zsh
 )
 
 JAVA_VERSIONS=(8 11 17 21)

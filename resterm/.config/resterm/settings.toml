@@ -1,0 +1,4 @@
+default_theme = "catppuccin-mocha-sky"
+
+[editor]
+diagnostics = true

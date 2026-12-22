@@ -1,0 +1,183 @@
+# Palette: https://catppuccin.com/palette (Mocha), accent: Sky #89dceb
+
+[metadata]
+name = "Catppuccin Mocha Sky"
+description = "Catppuccin Mocha with the Sky accent"
+version = "1.0.0"
+tags = ["dark"]
+
+[styles]
+# Panes
+app_frame           = { border_color = "#45475a" }
+browser_border      = { foreground = "#cdd6f4", border_color = "#585b70" }
+editor_border       = { foreground = "#cdd6f4", border_color = "#585b70" }
+response_border     = { foreground = "#cdd6f4", border_color = "#585b70" }
+pane_divider        = { foreground = "#45475a" }
+
+# Navigator
+navigator_title             = { foreground = "#cdd6f4" }
+navigator_title_selected    = { foreground = "#89dceb", background = "#313244", bold = true }
+navigator_subtitle          = { foreground = "#7f849c" }
+navigator_subtitle_selected = { foreground = "#bac2de", background = "#313244" }
+navigator_tag               = { foreground = "#a6adc8" }
+
+# Header
+header           = { foreground = "#cdd6f4" }
+header_brand     = { foreground = "#1e1e2e", background = "#89dceb", bold = true }
+header_title     = { foreground = "#89dceb", bold = true }
+header_value     = { foreground = "#cdd6f4" }
+header_icon      = { foreground = "#89dceb" }
+header_label     = { foreground = "#a6adc8" }
+header_help      = { foreground = "#89dceb", bold = true }
+header_warn      = { foreground = "#f9e2af" }
+header_separator = { foreground = "#585b70" }
+
+# Command bar
+command_bar      = { foreground = "#bac2de" }
+command_bar_hint = { foreground = "#89dceb", bold = true }
+command_divider  = { foreground = "#45475a", bold = true }
+
+# Status text; the segments are in [status_bar]
+status_bar       = { foreground = "#a6adc8" }
+status_bar_info  = { foreground = "#bac2de" }
+status_bar_key   = { foreground = "#fab387", bold = true }
+status_bar_value = { foreground = "#cdd6f4" }
+
+# Tabs
+tabs         = { foreground = "#a6adc8" }
+tab_active   = { foreground = "#1e1e2e", background = "#89dceb", bold = true }
+tab_inactive = { foreground = "#7f849c" }
+
+# Messages
+notification = { foreground = "#cdd6f4", background = "#313244" }
+error        = { foreground = "#f38ba8" }
+success      = { foreground = "#a6e3a1" }
+
+# Editor
+editor_hint_box           = { foreground = "#cdd6f4", border_color = "#89dceb" }
+editor_hint_item          = { foreground = "#cdd6f4" }
+editor_hint_selected      = { foreground = "#1e1e2e", background = "#89dceb", bold = true }
+editor_hint_annotation    = { foreground = "#7f849c" }
+editor_diagnostic_warning = { foreground = "#f9e2af", underline = true }
+editor_diagnostic_error   = { foreground = "#f38ba8", underline = true }
+
+# Lists
+list_item_title                = { foreground = "#cdd6f4" }
+list_item_description          = { foreground = "#7f849c" }
+list_item_selected_title       = { foreground = "#89dceb", border_color = "#89dceb", bold = true }
+list_item_selected_description = { foreground = "#bac2de", border_color = "#89dceb" }
+list_item_dimmed_title         = { foreground = "#6c7086" }
+list_item_dimmed_description   = { foreground = "#585b70" }
+list_item_filter_match         = { foreground = "#fab387", underline = true }
+
+# Response
+response_content_raw             = { foreground = "#cdd6f4" }
+response_content_headers         = { foreground = "#bac2de" }
+response_selection               = { background = "#45475a" }
+response_cursor                  = { foreground = "#f5e0dc", bold = true }
+response_search_highlight        = { foreground = "#cdd6f4", background = "#3e5767" }
+response_search_highlight_active = { foreground = "#1e1e2e", background = "#f38ba8", bold = true }
+
+# Explain
+explain_label          = { foreground = "#89dceb", bold = true }
+explain_value          = { foreground = "#cdd6f4" }
+explain_muted          = { foreground = "#7f849c" }
+explain_section_title  = { foreground = "#89dceb", bold = true }
+explain_section_border = { foreground = "#45475a" }
+explain_badge_ready    = { foreground = "#1e1e2e", background = "#a6e3a1", bold = true }
+explain_badge_skipped  = { foreground = "#1e1e2e", background = "#f9e2af", bold = true }
+explain_badge_error    = { foreground = "#1e1e2e", background = "#f38ba8", bold = true }
+explain_stage_ok       = { foreground = "#a6e3a1", bold = true }
+explain_stage_skipped  = { foreground = "#f9e2af", bold = true }
+explain_stage_error    = { foreground = "#f38ba8", bold = true }
+explain_change_add     = { foreground = "#a6e3a1", bold = true }
+explain_change_remove  = { foreground = "#f38ba8", bold = true }
+explain_change_update  = { foreground = "#89b4fa", bold = true }
+explain_warning        = { foreground = "#f9e2af", bold = true }
+
+# Streams
+stream_timestamp             = { foreground = "#7f849c" }
+stream_direction_send        = { foreground = "#fab387", bold = true }
+stream_direction_receive     = { foreground = "#a6e3a1", bold = true }
+stream_direction_info        = { foreground = "#f9e2af", bold = true }
+stream_event_name            = { foreground = "#89dceb", bold = true }
+stream_data                  = { foreground = "#cdd6f4" }
+stream_binary                = { foreground = "#fab387" }
+stream_summary               = { foreground = "#a6adc8", italic = true }
+stream_error                 = { foreground = "#f38ba8", bold = true }
+stream_console_title         = { foreground = "#89dceb", bold = true }
+stream_console_mode          = { foreground = "#a6e3a1", bold = true }
+stream_console_status        = { foreground = "#f9e2af" }
+stream_console_prompt        = { foreground = "#89dceb", bold = true }
+stream_console_input         = { foreground = "#cdd6f4", border_color = "#585b70" }
+stream_console_input_focused = { foreground = "#cdd6f4", border_color = "#89dceb" }
+
+[colors]
+pane_border_focus_file     = "#89dceb"
+pane_border_focus_requests = "#89dceb"
+pane_border_focus_editor   = "#89dceb"
+pane_border_focus_response = "#89dceb"
+pane_active_foreground     = "#cdd6f4"
+
+modal_backdrop         = "#11111b"
+modal_input_background = "#313244"
+modal_option           = "#7f849c"
+
+git_branch    = "#cba6f7"
+git_modified  = "#f9e2af"
+git_added     = "#a6e3a1"
+git_untracked = "#89b4fa"
+git_deleted   = "#f38ba8"
+git_renamed   = "#b4befe"
+git_conflict  = "#fab387"
+
+method_get     = "#a6e3a1"
+method_post    = "#89b4fa"
+method_put     = "#fab387"
+method_patch   = "#94e2d5"
+method_delete  = "#f38ba8"
+method_head    = "#9399b2"
+method_options = "#cba6f7"
+method_grpc    = "#89dceb"
+method_ws      = "#f9e2af"
+method_default = "#a6adc8"
+
+[status_bar]
+base        = "#181825"
+info        = { foreground = "#1e1e2e", background = "#89dceb" }
+warn        = { foreground = "#1e1e2e", background = "#f9e2af" }
+error       = { foreground = "#1e1e2e", background = "#f38ba8" }
+success     = { foreground = "#1e1e2e", background = "#a6e3a1" }
+tests_pass  = { foreground = "#1e1e2e", background = "#94e2d5" }
+tests_fail  = { foreground = "#1e1e2e", background = "#eba0ac" }
+tests_error = { foreground = "#1e1e2e", background = "#cba6f7" }
+file        = { foreground = "#cdd6f4", background = "#313244" }
+focus       = { foreground = "#cdd6f4", background = "#45475a" }
+mode        = { foreground = "#89dceb", background = "#313244" }
+editor      = { foreground = "#a6adc8", background = "#181825" }
+mock        = { foreground = "#1e1e2e", background = "#94e2d5" }
+record      = { foreground = "#1e1e2e", background = "#f5c2e7" }
+zoom        = { foreground = "#1e1e2e", background = "#74c7ec" }
+minimized   = { foreground = "#1e1e2e", background = "#a6e3a1" }
+version     = { foreground = "#cdd6f4", background = "#45475a" }
+user        = { foreground = "#cdd6f4", background = "#313244" }
+host        = { foreground = "#a6adc8", background = "#181825" }
+
+[editor_metadata]
+comment_marker      = "#9399b2"
+directive_default   = "#89dceb"
+value               = "#cdd6f4"
+setting_key         = "#89b4fa"
+setting_value       = "#fab387"
+request_line        = "#a6e3a1"
+request_separator   = "#585b70"
+rts_keyword_default = "#cba6f7"
+rts_keyword_decl    = "#cba6f7"
+rts_keyword_control = "#cba6f7"
+rts_keyword_literal = "#fab387"
+rts_keyword_logical = "#89dceb"
+rts_function        = "#89b4fa"
+
+[[command_segments]]
+key  = "#89dceb"
+text = "#7f849c"

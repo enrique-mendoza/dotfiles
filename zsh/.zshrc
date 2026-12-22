@@ -5,6 +5,7 @@ export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$HOME/.cargo/bin:/opt/home
 export EDITOR="nvim"
 export VISUAL="$EDITOR"
 export TERMINAL="kitty"
+export RESTERM_CONFIG_DIR="$HOME/.config/resterm" # macOS default is ~/Library/Application Support/resterm
 
 # ----------------------------------------------------
 # Shell Options

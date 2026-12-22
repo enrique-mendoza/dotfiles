@@ -1,3 +1,6 @@
+resterm/.config/resterm/*
+!resterm/.config/resterm/settings.toml
+!resterm/.config/resterm/themes
 tmux/.config/tmux/plugins
 yazi/.config/yazi/plugins/*
 !yazi/.config/yazi/plugins/smart-switch.yazi
