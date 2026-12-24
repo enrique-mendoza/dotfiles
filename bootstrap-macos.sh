@@ -24,7 +24,7 @@ PLUGINS=(
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Packages in $DOTFILES to link into $HOME.
 STOW_PACKAGES=(
-  aerospace bat btop delta eza fastfetch git ideavim kitty lazydocker
+  aerospace bat btop delta eza fastfetch gh git ideavim kitty lazydocker
   lazygit mise nb resterm tmux tuicr yazi zsh
 )
 

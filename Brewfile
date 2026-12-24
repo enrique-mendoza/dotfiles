@@ -14,6 +14,7 @@ brew "fastfetch"
 brew "fd"
 brew "ffmpeg-full", link: true
 brew "fzf"
+brew "gh"
 brew "ghq"
 brew "git-delta"
 brew "git-flow-next"

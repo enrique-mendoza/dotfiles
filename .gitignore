@@ -1,3 +1,5 @@
+gh/.config/gh/*
+!gh/.config/gh/config.yml
 resterm/.config/resterm/*
 !resterm/.config/resterm/settings.toml
 !resterm/.config/resterm/themes
