@@ -10,10 +10,11 @@ set -euo pipefail
 # Oh My Zsh sets this only inside zsh; the plugin and theme steps need it.
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
-# Only plugins that don't ship with Oh My Zsh (mise and vi-mode do).
+# Only plugins that don't ship with Oh My Zsh (mise does).
 # Each repo is cloned into $ZSH_CUSTOM/plugins/<repo name>.
 PLUGINS=(
   https://github.com/Aloxaf/fzf-tab
+  https://github.com/jeffreytse/zsh-vi-mode
   https://github.com/zsh-users/zsh-autosuggestions
   https://github.com/zsh-users/zsh-history-substring-search
   https://github.com/zsh-users/zsh-syntax-highlighting
