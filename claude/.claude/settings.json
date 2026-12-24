@@ -30,7 +30,6 @@
     "diagram-design@diagram-design": true,
     "superpowers@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "ken@ken": true,
     "spring-tools@spring-tools-marketplace": true,
     "lua-lsp@claude-plugins-official": true
   },
@@ -51,12 +50,6 @@
       "source": {
         "source": "github",
         "repo": "cathrynlavery/diagram-design"
-      }
-    },
-    "ken": {
-      "source": {
-        "source": "github",
-        "repo": "rajnandan1/ken"
       }
     },
     "spring-tools-marketplace": {
