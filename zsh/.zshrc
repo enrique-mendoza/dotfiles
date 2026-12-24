@@ -51,10 +51,13 @@ zstyle ':fzf-tab:*' use-fzf-default-opts yes
 # Switch group using `<` and `>`
 zstyle ':fzf-tab:*' switch-group '<' '>'
 
+# Keep the terminal's cursor shape in every vi mode
+ZVM_CURSOR_STYLE_ENABLED=false
+
 plugins=(
   fzf-tab
   mise
-  vi-mode
+  zsh-vi-mode
   zsh-autosuggestions
   zsh-history-substring-search
   zsh-syntax-highlighting
