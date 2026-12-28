@@ -63,7 +63,7 @@ gui:
       '*': '#b4befe'
 
   # If true, show the '5 of 20' footer at the bottom of list views
-  showListFooter: false
+  showListFooter: true
 
   # If true, display the files in the file views as a tree. If false, display the
   # files as a flat list.
@@ -80,7 +80,7 @@ gui:
   # If true, show the bottom line that contains keybinding info and useful
   # buttons. If false, this line will be hidden except to display a loader for an
   # in-progress action.
-  showBottomLine: false
+  showBottomLine: true
 
   # Nerd fonts version to use.
   # One of: '2' | '3' | empty string (default)
