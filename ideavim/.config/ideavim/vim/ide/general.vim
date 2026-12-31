@@ -19,7 +19,7 @@ let g:WhichKeyDesc_welcome_screen_plugins = "<leader>p Plugins"
 nmap <leader>p <Action>(ShowPlugins)
 
 let g:WhichKeyDesc_reload_idea_vim = "<leader>r Reload IdeaVim"
-nmap <leader>r <Action>(IdeaVim.ReloadVimRc.reload)
+nmap <leader>r :source ~/.ideavimrc<CR>:echo "IdeaVim reloaded!"<CR>
 
 let g:WhichKeyDesc_split_vertically = "<leader>| Split Vertically"
 nmap <leader><bar> <c-w>v
