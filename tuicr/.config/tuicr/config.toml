@@ -1,1 +1,5 @@
 theme = "catppuccin-mocha"
+
+[export]
+# Include the commented line and the surrounding diff, so the agent can read them without opening the file
+code_context = true
